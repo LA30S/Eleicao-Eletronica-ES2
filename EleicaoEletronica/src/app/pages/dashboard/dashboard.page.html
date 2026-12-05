@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Painel eleitoral</ion-title>
+    <ion-button slot="end" fill="clear" (click)="sair()">Sair</ion-button>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="dashboard-content">
+  <main class="dashboard-shell">
+    <section class="welcome-block" aria-labelledby="welcome-title">
+      <p class="eyebrow">Sistema de Eleição Eletrônica</p>
+      <h1 id="welcome-title">Olá, {{ auth.usuario?.nome }}.</h1>
+      <p class="welcome-copy">Você está conectado como <strong>{{ auth.usuario?.perfil }}</strong>.</p>
+    </section>
+
+    @if (perfil === 'ELEITOR' && auth.usuario?.votou) {
+    <ion-note color="success" class="status-note">Você já confirmou pelo menos um voto nesta sessão.</ion-note>
+    } @if (perfil === 'CANDIDATO') {
+    <ion-card class="identity-card">
+      <ion-card-header>
+        <ion-card-title>Sua candidatura</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item>
+            <ion-label>Cargo</ion-label>
+            <ion-note slot="end">{{ auth.usuario?.cargo }}</ion-note>
+          </ion-item>
+          <ion-item>
+            <ion-label>Número</ion-label>
+            <ion-note slot="end">{{ auth.usuario?.numero }}</ion-note>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+    }
+
+    <section class="shortcut-grid" aria-label="Funcionalidades disponíveis">
+      @for (atalho of atalhos; track atalho.titulo) {
+      <ion-card class="shortcut-card">
+        <ion-card-header>
+          <ion-card-title>{{ atalho.titulo }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>{{ atalho.descricao }}</p>
+          <ion-button fill="outline" disabled>{{ atalho.acao }}</ion-button>
+        </ion-card-content>
+      </ion-card>
+      }
+    </section>
+  </main>
+</ion-content>

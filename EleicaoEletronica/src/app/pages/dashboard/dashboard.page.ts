@@ -1,0 +1,79 @@
+import { Component, inject } from '@angular/core';
+import {
+  IonButton,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardTitle,
+  IonContent,
+  IonHeader,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonNote,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/angular';
+
+import type { Perfil } from '../../core/models/api.models';
+import { AuthService } from '../../core/services/auth.service';
+
+interface Atalho {
+  titulo: string;
+  descricao: string;
+  acao: string;
+}
+
+@Component({
+  selector: 'app-dashboard',
+  templateUrl: './dashboard.page.html',
+  styleUrls: ['./dashboard.page.scss'],
+  imports: [
+    IonButton,
+    IonCard,
+    IonCardContent,
+    IonCardHeader,
+    IonCardTitle,
+    IonContent,
+    IonHeader,
+    IonItem,
+    IonLabel,
+    IonList,
+    IonNote,
+    IonTitle,
+    IonToolbar,
+  ],
+})
+export class DashboardPage {
+  readonly auth = inject(AuthService);
+
+  get perfil(): Perfil | undefined {
+    return this.auth.usuario?.perfil;
+  }
+
+  get atalhos(): Atalho[] {
+    switch (this.perfil) {
+      case 'CHEFE':
+        return [
+          { titulo: 'Eleições', descricao: 'Cadastre, abra e encerre eleições.', acao: 'Em breve' },
+          { titulo: 'Participantes', descricao: 'Gerencie eleitores e candidatos.', acao: 'Em breve' },
+          { titulo: 'Resultados', descricao: 'Consulte a apuração de uma eleição encerrada.', acao: 'Em breve' },
+        ];
+      case 'CANDIDATO':
+        return [
+          { titulo: 'Meu acompanhamento', descricao: 'Acompanhe somente o seu cargo e eleição.', acao: 'Em breve' },
+          { titulo: 'Minha candidatura', descricao: 'Confira seus dados de candidatura.', acao: 'Em breve' },
+        ];
+      default:
+        return [
+          { titulo: 'Votar', descricao: 'Escolha candidatos em uma eleição aberta.', acao: 'Em breve' },
+          { titulo: 'Acompanhamento', descricao: 'Veja a evolução dos votos por cargo.', acao: 'Em breve' },
+          { titulo: 'Resultados', descricao: 'Consulte resultados de eleições encerradas.', acao: 'Em breve' },
+        ];
+    }
+  }
+
+  sair(): void {
+    this.auth.logout();
+  }
+}
