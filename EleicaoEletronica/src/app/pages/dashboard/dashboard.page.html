@@ -43,7 +43,7 @@
         </ion-card-header>
         <ion-card-content>
           <p>{{ atalho.descricao }}</p>
-          <ion-button fill="outline" disabled>{{ atalho.acao }}</ion-button>
+          <ion-button fill="outline" [routerLink]="atalho.rota" [disabled]="!atalho.rota">{{ atalho.acao }}</ion-button>
         </ion-card-content>
       </ion-card>
       }

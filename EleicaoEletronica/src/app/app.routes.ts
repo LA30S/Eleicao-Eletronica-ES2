@@ -13,8 +13,21 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/dashboard/dashboard.page').then((m) => m.DashboardPage),
   },
   {
+    path: 'gerenciar-usuarios',
+    loadComponent: () =>
+      import('./pages/gerenciar-usuarios/gerenciar-usuarios.page').then((m) => m.GerenciarUsuariosPage),
+  },
+  {
     path: '',
     redirectTo: 'home',
     pathMatch: 'full',
+  },
+  {
+    path: 'cadastrar-usuario',
+    loadComponent: () => import('./pages/cadastrar-usuario/cadastrar-usuario.page').then((m) => m.CadastrarUsuarioPage),
+  },
+  {
+    path: 'cadastrar-eleitor',
+    loadComponent: () => import('./pages/cadastrar-eleitor/cadastrar-eleitor.page').then((m) => m.CadastrarEleitorPage),
   },
 ];

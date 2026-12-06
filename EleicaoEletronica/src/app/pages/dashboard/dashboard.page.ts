@@ -15,6 +15,7 @@ import {
   IonToolbar,
 } from '@ionic/angular';
 
+import { RouterLink } from '@angular/router';
 import type { Perfil } from '../../core/models/api.models';
 import { AuthService } from '../../core/services/auth.service';
 
@@ -22,6 +23,7 @@ interface Atalho {
   titulo: string;
   descricao: string;
   acao: string;
+  rota?: string;
 }
 
 @Component({
@@ -42,6 +44,7 @@ interface Atalho {
     IonNote,
     IonTitle,
     IonToolbar,
+    RouterLink,
   ],
 })
 export class DashboardPage {
@@ -56,7 +59,7 @@ export class DashboardPage {
       case 'CHEFE':
         return [
           { titulo: 'Eleições', descricao: 'Cadastre, abra e encerre eleições.', acao: 'Em breve' },
-          { titulo: 'Participantes', descricao: 'Gerencie eleitores e candidatos.', acao: 'Em breve' },
+          { titulo: 'Participantes', descricao: 'Gerencie eleitores e candidatos.', acao: 'Acessar', rota:'/gerenciar-usuarios' },
           { titulo: 'Resultados', descricao: 'Consulte a apuração de uma eleição encerrada.', acao: 'Em breve' },
         ];
       case 'CANDIDATO':
