@@ -36,7 +36,7 @@ exports.atualizarCandidato = async (req, res) => {
       dados.senha = await bcrypt.hash(dados.senha, 10);
     }
 
-    const atualizado = await Usuario.findByIdAndUpdate(req.params.id, dados, {
+    const atualizado = await Candidato.findByIdAndUpdate(req.params.id, dados, {
       new: true,
       runValidators: true
     });
@@ -53,7 +53,7 @@ exports.atualizarCandidato = async (req, res) => {
 //Excluir Candidato
 exports.excluirCandidato = async (req, res) => {
   try {
-    const removido = await Usuario.findByIdAndDelete(req.params.id);
+    const removido = await Candidato.findByIdAndDelete(req.params.id);
     if (!removido) {
       return res.status(404).json({ erro: 'Candidato não encontrado.' });
     }

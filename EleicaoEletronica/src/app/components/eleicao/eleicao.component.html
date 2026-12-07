@@ -1,0 +1,61 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>
+      {{ eleicaoParaEditar ? 'Editar Eleição (' + eleicaoParaEditar.turno + 'º Turno)' : 'Cadastrar Nova Eleição' }}
+    </ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <form (ngSubmit)="onSubmit()">
+      <ion-item>
+        <ion-input
+          label="Data da Eleição"
+          labelPlacement="stacked"
+          type="date"
+          [(ngModel)]="form.data"
+          name="data"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-select label="Turno" labelPlacement="stacked" [(ngModel)]="form.turno" name="turno" required>
+          <ion-select-option [value]="1">1º Turno</ion-select-option>
+          <ion-select-option [value]="2">2º Turno</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Horário de Abertura"
+          labelPlacement="stacked"
+          type="time"
+          [(ngModel)]="form.abertura"
+          name="abertura"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Horário de Encerramento"
+          labelPlacement="stacked"
+          type="time"
+          [(ngModel)]="form.encerramento"
+          name="encerramento"
+          required>
+        </ion-input>
+      </ion-item>
+
+      <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="salvando">
+        {{ salvando ? 'Salvando...' : (eleicaoParaEditar ? 'Salvar Alterações' : 'Cadastrar Eleição') }}
+      </ion-button>
+
+      @if (eleicaoParaEditar) {
+        <ion-button expand="block" fill="outline" color="medium" (click)="cancelarEdicao.emit()">
+          Cancelar Edição
+        </ion-button>
+      }
+    </form>
+  </ion-card-content>
+</ion-card>

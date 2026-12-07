@@ -54,3 +54,11 @@ body {
   background: var(--app-background);
   color: #172033;
 }
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--ion-text-color) !important;
+  -webkit-box-shadow: 0 0 0px 1000px var(--ion-color-light) inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}

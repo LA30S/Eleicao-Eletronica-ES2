@@ -1,0 +1,15 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/gerenciar-eleicoes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastrar Eleição</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <app-eleicao
+    [salvando]="salvando"
+    (salvarEleicao)="onSalvarEleicao($event)">
+  </app-eleicao>
+</ion-content>

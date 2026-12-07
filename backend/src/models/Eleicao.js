@@ -9,7 +9,6 @@ const EleicaoSchema = new mongoose.Schema({
     turno:{
         type: Number,
         required: [true, "Defina o turno da eleição"],
-        unique:  true,
         trim:true
     },
     abertura:{

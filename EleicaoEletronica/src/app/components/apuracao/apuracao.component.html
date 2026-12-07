@@ -1,0 +1,90 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-subtitle>
+      {{ eleicao.data | date:'dd/MM/yyyy':'UTC' }} • {{ eleicao.abertura }} às {{ eleicao.encerramento }}
+    </ion-card-subtitle>
+    <ion-card-title>
+      {{ eleicao.turno }}º Turno —
+      <ion-badge [color]="eleicao.situacao === 'ABERTA' ? 'success' : 'danger'">
+        {{ eleicao.situacao === 'ABERTA' ? 'AO VIVO' : 'RESULTADO OFICIAL' }}
+      </ion-badge>
+    </ion-card-title>
+  </ion-card-header>
+
+  @if (eleicao.situacao === 'ABERTA') {
+    <ion-card-content>
+      <ion-badge color="medium">Atualizando automaticamente em tempo real</ion-badge>
+    </ion-card-content>
+  }
+</ion-card>
+
+@if (carregando) {
+  <div class="ion-text-center ion-padding">
+    <ion-spinner></ion-spinner>
+  </div>
+} @else if (eleicao.situacao === 'ABERTA') {
+  @if (cargosParciais.length === 0) {
+    <p class="ion-text-center ion-padding">Nenhum candidato encontrado para exibição.</p>
+  } @else {
+    @for (cargo of cargosParciais; track cargo) {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>{{ cargo }}</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-list>
+            @for (cand of candidatosPorCargoParcial(cargo); track cand.candidatoId) {
+              <ion-item>
+                <ion-label>
+                  <h2>{{ cand.nome }} (Nº {{ cand.numero }})</h2>
+                  <p>Partido: {{ cand.partido }}</p>
+                </ion-label>
+                <ion-badge slot="end" color="primary">
+                  {{ cand.votos }} voto(s)
+                </ion-badge>
+              </ion-item>
+            }
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+    }
+  }
+} @else if (resultadoFinal) {
+  @if (cargosFinais.length === 0) {
+    <p class="ion-text-center ion-padding">Nenhum resultado disponível para exibição.</p>
+  } @else {
+    @for (item of cargosFinais; track item.cargo) {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>{{ item.cargo }}</ion-card-title>
+          @if (item.grupo.maisVotado && item.grupo.maisVotado.votos > 0) {
+            <ion-card-subtitle>
+              Mais votado: <strong>{{ item.grupo.maisVotado.nome }}</strong> ({{ item.grupo.maisVotado.partido }}) — {{ item.grupo.maisVotado.votos }} voto(s)
+            </ion-card-subtitle>
+          }
+        </ion-card-header>
+
+        <ion-card-content>
+          <ion-list>
+            @for (cand of item.grupo.candidatos; track cand.numero) {
+              <ion-item>
+                <ion-label>
+                  <h2>
+                    {{ cand.nome }} (Nº {{ cand.numero }})
+                    @if (item.grupo.maisVotado?.numero === cand.numero && cand.votos > 0) {
+                      <ion-badge color="success" class="ion-margin-start">Eleito / Líder</ion-badge>
+                    }
+                  </h2>
+                  <p>Partido: {{ cand.partido }}</p>
+                </ion-label>
+                <ion-badge slot="end" color="dark">
+                  {{ cand.votos }} voto(s)
+                </ion-badge>
+              </ion-item>
+            }
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+    }
+  }
+}

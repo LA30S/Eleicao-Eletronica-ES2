@@ -1,9 +1,9 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
+      <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
     <ion-title>Gerenciar Usuários</ion-title>
-    <ion-button slot="end" fill="clear" (click)="voltar()">
-      Voltar
-    </ion-button>
   </ion-toolbar>
 </ion-header>
 
@@ -29,7 +29,7 @@
         <ion-card-header>Editar</ion-card-header>
         <ion-card-content>
           <p>Atualize as informações de um candidato ou eleitor.</p>
-          <ion-button>Editar</ion-button>
+             <ion-button (click)="editarUsuario()"> Editar</ion-button>
         </ion-card-content>
 
       </ion-card>
@@ -39,7 +39,7 @@
         <ion-card-header>Excluir</ion-card-header>
         <ion-card-content>
           <p>Exclua o cadastro de um candidato ou eleitor.</p>
-          <ion-button>Excluir</ion-button>
+             <ion-button (click)="excluirUsuario()">Excluir</ion-button>
         </ion-card-content>
 
       </ion-card>
@@ -49,7 +49,7 @@
         <ion-card-header>Visualizar</ion-card-header>
         <ion-card-content>
           <p>Busque cadastros de candidatos e eleitores</p>
-          <ion-button>Visualizar</ion-button>
+             <ion-button (click)="visualizarUsuario()">Visualizar</ion-button>
         </ion-card-content>
 
       </ion-card>

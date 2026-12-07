@@ -1,0 +1,46 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Gerenciar Eleições</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Cadastrar Eleição</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Agende uma nova eleição definindo data, turno e horários.</p>
+      <ion-button class="ion-margin-top" (click)="irParaCadastrar()">
+        Cadastrar Eleição
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Abrir Eleição</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Defina os candidatos participantes e libere uma eleição agendada para votação.</p>
+      <ion-button class="ion-margin-top" color="success" (click)="irParaAbrir()">
+        Abrir Eleição
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Encerrar Eleição</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Finalize uma eleição em andamento para bloquear novos votos e liberar a apuração.</p>
+      <ion-button class="ion-margin-top" color="danger" (click)="irParaEncerrar()">
+        Encerrar Eleição
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

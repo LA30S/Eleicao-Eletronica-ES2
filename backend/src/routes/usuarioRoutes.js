@@ -280,6 +280,6 @@ router.put('/:id', autenticar, apenasChefe, usuarioController.atualizarUsuario);
  *       500:
  *         description: Erro interno do servidor.
  */
-router.delete('/', autenticar, apenasChefe, usuarioController.excluirUsuario);
+router.delete('/:id', autenticar, apenasChefe, usuarioController.excluirUsuario);
 
 module.exports = router;

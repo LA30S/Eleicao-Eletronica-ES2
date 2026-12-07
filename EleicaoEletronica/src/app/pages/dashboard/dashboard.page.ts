@@ -58,9 +58,9 @@ export class DashboardPage {
     switch (this.perfil) {
       case 'CHEFE':
         return [
-          { titulo: 'Eleições', descricao: 'Cadastre, abra e encerre eleições.', acao: 'Em breve' },
+          { titulo: 'Eleições', descricao: 'Cadastre, abra e encerre eleições.', acao: 'Acessar', rota:'/gerenciar-eleicoes' },
           { titulo: 'Participantes', descricao: 'Gerencie eleitores e candidatos.', acao: 'Acessar', rota:'/gerenciar-usuarios' },
-          { titulo: 'Resultados', descricao: 'Consulte a apuração de uma eleição encerrada.', acao: 'Em breve' },
+          { titulo: 'Resultados', descricao: 'Consulte a apuração de uma eleição encerrada.', acao: 'Acessar', rota:'/resultados'},
         ];
       case 'CANDIDATO':
         return [

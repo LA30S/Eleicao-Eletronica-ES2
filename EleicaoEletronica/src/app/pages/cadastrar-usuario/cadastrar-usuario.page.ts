@@ -9,10 +9,11 @@ import {
   IonTitle,
   IonToolbar,
   IonButton,
-  IonLabel,
+  IonButtons,
   IonCard,
   IonCardHeader,
-  IonCardContent
+  IonCardContent,
+  IonBackButton
 } from '@ionic/angular';
 
 @Component({
@@ -26,11 +27,12 @@ import {
     IonToolbar,
     CommonModule,
     FormsModule,
+    IonButtons,
     IonButton,
-    IonLabel,
     IonCard,
     IonCardHeader,
-    IonCardContent
+    IonCardContent,
+    IonBackButton
   ],
 })
 export class CadastrarUsuarioPage implements OnInit {
@@ -42,5 +44,8 @@ export class CadastrarUsuarioPage implements OnInit {
 
   cadastrarEleitor() {
     this.router.navigateByUrl('/cadastrar-eleitor');
+  }
+   cadastrarCandidato() {
+    this.router.navigateByUrl('/cadastrar-candidato');
   }
 }

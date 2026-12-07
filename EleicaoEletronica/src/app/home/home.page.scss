@@ -1,5 +1,5 @@
 .login-content {
-  --background: var(--app-background);
+  --background: var(--ion-background-color);
 }
 
 .login-shell {
@@ -27,14 +27,14 @@
 
 h1 {
   margin: 0;
-  color: var(--ion-color-dark);
+  color: var(--ion-text-color); /* Sempre contrasta com o fundo */
   font-size: clamp(2.25rem, 10vw, 4rem);
   line-height: 1.02;
 }
 
 .intro p:last-child,
 .support-copy {
-  color: var(--app-muted);
+  color: var(--ion-color-medium);
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -43,31 +43,35 @@ h1 {
   display: grid;
   gap: 14px;
   padding: 24px;
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-border, rgba(128, 128, 128, 0.25));
   border-radius: 22px;
-  background: var(--ion-background-color);
+  background: var(--ion-card-background, var(--ion-item-background));
   box-shadow: var(--app-shadow);
 }
 
 .login-form ion-item {
   --background: transparent;
+  --color: var(--ion-text-color);
   --padding-start: 0;
   --inner-padding-end: 0;
 }
 
 .login-form ion-label {
   margin-bottom: 8px;
-  color: var(--ion-color-dark);
+  color: var(--ion-text-color) !important; /* Garante texto visível acima da caixa */
   font-weight: 650;
 }
 
 .login-form ion-input {
-  --background: var(--app-input-background);
-  --border-color: var(--app-border);
+  --background: var(--ion-color-light);
+  --color: var(--ion-text-color);
+  --placeholder-color: var(--ion-color-medium);
+  --placeholder-opacity: 1;
+  --border-color: var(--app-border, rgba(128, 128, 128, 0.3));
   --border-radius: 12px;
   --padding-start: 14px;
   --padding-end: 14px;
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-border, rgba(128, 128, 128, 0.3));
   border-radius: 12px;
 }
 

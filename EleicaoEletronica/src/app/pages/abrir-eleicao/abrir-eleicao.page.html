@@ -1,0 +1,113 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/gerenciar-eleicoes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Abrir Eleição</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  @if (eleicaoSelecionadaParaChapa) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          Candidatos do {{ eleicaoSelecionadaParaChapa.turno }}º Turno
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="ion-margin-bottom">
+          Marque os candidatos que irão concorrer nesta eleição (a eleição permanecerá agendada até você clicar em Abrir):
+        </p>
+
+        <ion-item>
+          <ion-select label="Filtrar por Cargo" [(ngModel)]="cargoFiltroChapa">
+            <ion-select-option value="">Todos os cargos</ion-select-option>
+            @for (c of cargos; track c.valor) {
+              <ion-select-option [value]="c.valor">{{ c.label }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+
+        @if (candidatosFiltradosChapa.length === 0) {
+          <p class="ion-text-center ion-padding">Nenhum candidato encontrado.</p>
+        } @else {
+          <ion-list>
+            @for (cand of candidatosFiltradosChapa; track cand._id || cand.id) {
+              <ion-item>
+                <ion-checkbox
+                  slot="start"
+                  [checked]="isCandidatoMarcado(cand)"
+                  (ionChange)="alternarCandidato(cand, $event.detail.checked)">
+                </ion-checkbox>
+                <ion-label>
+                  <h2>{{ cand.nome }} (Nº {{ cand.numero }})</h2>
+                  <p>Cargo: {{ cand.cargo }} | Partido: {{ cand.partido }}</p>
+                </ion-label>
+              </ion-item>
+            }
+          </ion-list>
+        }
+
+        <ion-button
+          expand="block"
+          class="ion-margin-top"
+          [disabled]="salvandoCandidatos"
+          (click)="salvarCandidatosDaEleicao()">
+          {{ salvandoCandidatos ? 'Salvando...' : 'Salvar Lista de Candidatos' }}
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="medium"
+          (click)="fecharGerenciarCandidatos()">
+          Voltar
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  } @else {
+    @if (carregando) {
+      <div class="ion-text-center ion-padding">
+        <ion-spinner></ion-spinner>
+      </div>
+    } @else if (eleicoesAgendadas.length === 0) {
+      <p class="ion-text-center ion-padding">Nenhuma eleição agendada no momento.</p>
+    } @else {
+      <ion-list>
+        @for (eleicao of eleicoesAgendadas; track eleicao._id) {
+          <ion-item>
+            <ion-label>
+              <h2>{{ eleicao.turno }}º Turno — {{ eleicao.data | date:'dd/MM/yyyy':'UTC' }}</h2>
+              <p>Horário: {{ eleicao.abertura }} às {{ eleicao.encerramento }}</p>
+              <p class="ion-margin-top">
+                <ion-badge color="warning">{{ eleicao.situacao }}</ion-badge>
+                <ion-badge color="primary" class="ion-margin-start">
+                  {{ contarCandidatosVinculados(eleicao._id) }} candidatos registrados
+                </ion-badge>
+              </p>
+            </ion-label>
+
+            <div slot="end" class="ion-text-end">
+              <ion-button
+                size="small"
+                fill="outline"
+                (click)="abrirGerenciarCandidatos(eleicao)">
+                Candidatos
+              </ion-button>
+
+              <ion-button
+                size="small"
+                color="success"
+                [disabled]="contarCandidatosVinculados(eleicao._id) === 0"
+                (click)="confirmarAbertura(eleicao)">
+                Abrir
+              </ion-button>
+            </div>
+          </ion-item>
+        }
+      </ion-list>
+    }
+  }
+</ion-content>
