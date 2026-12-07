@@ -11,11 +11,13 @@ Esta etapa estabelece a fundação do aplicativo antes da implementação das op
 - interceptor que envia `Authorization: Bearer <token>` nas requisições protegidas;
 - guarda de rota para impedir acesso ao painel sem autenticação;
 - painel inicial com conteúdo diferente para Chefe, Eleitor e Candidato;
+- fluxo do Eleitor para selecionar uma eleição aberta, consultar candidatos por cargo e confirmar voto;
+- consulta de acompanhamento e resultado para Eleitores e Candidatos com as restrições do perfil;
 - tratamento visual de carregamento, credenciais inválidas e falha de comunicação;
 - configuração centralizada da URL da API nos ambientes Angular;
 - documentação desta estrutura e dos próximos módulos.
 
-Não há dados mockados. Os cards do painel são apenas a navegação inicial: os botões permanecem desabilitados até que as telas correspondentes sejam implementadas e ligadas aos serviços da API.
+Não há dados mockados. As telas usam os serviços da API e exibem mensagens de carregamento, erro e ausência de dados.
 
 ## Como executar
 
@@ -38,10 +40,11 @@ src/app
 │   ├── guards              # regras de entrada nas rotas protegidas
 │   ├── interceptors        # autenticação automática das requisições
 │   ├── models              # contratos TypeScript da API
-│   └── services             # autenticação e, depois, serviços de domínio
+│   └── services             # autenticação e serviços de domínio
 ├── home                    # entrada e autenticação
 └── pages
-    └── dashboard           # painel inicial conforme o perfil
+    ├── dashboard           # painel inicial conforme o perfil
+    └── votacao             # fluxo de votação do Eleitor
 ```
 
 ### Responsabilidades
@@ -62,19 +65,28 @@ src/app
 | Eleições | `EleicaoService` | `GET /api/eleicao`, `POST /api/eleicao`, `PATCH /api/eleicao/:id/abrir`, `PATCH /api/eleicao/:id/encerrar` |
 | Eleitores | `UsuarioService` | `POST`, `GET`, `PUT` e `DELETE /api/usuario` |
 | Candidatos | `CandidatoService` | `POST`, `GET`, `PUT` e `DELETE /api/candidatos` |
-| Votação | `VotoService` | `GET /api/voto/candidatos`, `POST /api/voto` |
+| Votação | `VotoService` | `GET /api/voto/eleicoes`, `GET /api/voto/candidatos`, `POST /api/voto` |
 | Acompanhamento | `VotoService` | `GET /api/voto/acompanhamento/:eleicaoId` |
 | Resultado | `VotoService` | `GET /api/voto/resultado/:eleicaoId` |
 
 ## Próximas etapas
 
 1. Criar um `ApiErrorService` ou interceptor de erros para padronizar mensagens de 401, 403, 404 e falhas de rede.
-2. Criar `EleicaoService`, `UsuarioService`, `CandidatoService` e `VotoService` com chamadas tipadas.
-3. Implementar o shell de navegação e as páginas administrativas do Chefe.
-4. Implementar o fluxo do Eleitor: seleção da eleição, candidatos por cargo, confirmação de voto e acompanhamento.
-5. Implementar o acompanhamento restrito do Candidato e os resultados finais.
-6. Adicionar tela de integrantes do grupo, testes unitários dos serviços/guards e testes E2E dos três perfis.
-7. Ajustar `apiUrl` para a rede local e gerar o APK com Capacitor.
+2. Completar os testes unitários dos serviços, guards e fluxo de votação.
+3. Adicionar tela de integrantes do grupo e testes E2E dos três perfis.
+4. Ajustar `apiUrl` para a rede local e gerar o APK com Capacitor.
+
+## Credenciais padrão de desenvolvimento
+
+Ao conectar ao MongoDB, o backend cria os registros abaixo se eles ainda não existirem:
+
+| Perfil | Código | Senha |
+| --- | --- | --- |
+| Chefe | `admin` | `123456` |
+| Eleitor | `eleitor` | `123456` |
+| Candidato | `candidato` | `123456` |
+
+O candidato padrão é criado sem eleição associada. Para que ele participe de uma votação, o Chefe precisa vinculá-lo a uma eleição agendada pela tela de abertura/gerenciamento.
 
 ## Regras de UX que devem permanecer
 

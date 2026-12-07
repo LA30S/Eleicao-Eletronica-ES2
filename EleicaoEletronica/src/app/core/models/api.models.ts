@@ -32,6 +32,16 @@ export interface Eleicao {
   encerramento: string;
   situacao: 'AGENDADA' | 'ABERTA' | 'ENCERRADA';
 }
+
+export interface Candidato {
+  _id: string;
+  nome: string;
+  numero: number;
+  cargo: Cargo;
+  partido: string;
+  eleicao?: string | null;
+  qtdVotos?: number;
+}
 export type SituacaoEleicao = 'AGENDADA' | 'ABERTA' | 'ENCERRADA';
 
 export interface CadastrarEleicaoRequest {

@@ -4,11 +4,24 @@ const Candidato = require('../models/Candidato');
 const Eleicao = require('../models/Eleicao');
 const Usuario = require('../models/Usuario');
 
+// Lista eleições para que Eleitores possam escolher uma votação disponível
+// sem liberar a rota administrativa de eleições para outros perfis.
+exports.listarEleicoesDisponiveis = async (req, res) => {
+  try {
+    const eleicoes = await Eleicao.find({ situacao: { $in: ['AGENDADA', 'ABERTA', 'ENCERRADA'] } })
+      .select('data turno abertura encerramento situacao')
+      .sort({ data: -1 });
+    return res.status(200).json(eleicoes);
+  } catch (error) {
+    return res.status(500).json({ erro: 'Erro ao buscar eleições disponíveis.' });
+  }
+};
+
 // REQUISITO 5: Consultar candidatos disponíveis para um cargo na eleição
 exports.candidatosPorCargo = async (req, res) => {
   try {
     const { eleicaoId, cargo } = req.params;
-    const candidatos = await Candidato.find({ eleicao: eleicaoId, cargo });
+    const candidatos = await Candidato.find({ eleicao: eleicaoId, cargo }).select('-qtdVotos');
     return res.status(200).json(candidatos);
   } catch (error) {
     return res.status(500).json({ erro: error.message });

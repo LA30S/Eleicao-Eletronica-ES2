@@ -71,6 +71,17 @@ const { autenticar, apenasEleitor } = require('../middlewares/auth.middleware');
 
 router.get('/candidatos/:eleicaoId/:cargo', autenticar, apenasEleitor, votoController.candidatosPorCargo);
 
+/**
+ * @swagger
+ * /api/voto/eleicoes:
+ *   get:
+ *     summary: Lista eleições disponíveis para o eleitor
+ *     tags: [Votos]
+ *     security:
+ *       - bearerAuth: []
+ */
+router.get('/eleicoes', autenticar, apenasEleitor, votoController.listarEleicoesDisponiveis);
+
 
 /**
  * @swagger

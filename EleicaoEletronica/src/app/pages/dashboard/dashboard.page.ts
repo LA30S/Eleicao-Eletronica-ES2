@@ -64,14 +64,14 @@ export class DashboardPage {
         ];
       case 'CANDIDATO':
         return [
-          { titulo: 'Meu acompanhamento', descricao: 'Acompanhe somente o seu cargo e eleição.', acao: 'Em breve' },
+          { titulo: 'Meu acompanhamento', descricao: 'Acompanhe somente o seu cargo e eleição.', acao: 'Acessar', rota: '/resultados' },
           { titulo: 'Minha candidatura', descricao: 'Confira seus dados de candidatura.', acao: 'Em breve' },
         ];
       default:
         return [
-          { titulo: 'Votar', descricao: 'Escolha candidatos em uma eleição aberta.', acao: 'Em breve' },
-          { titulo: 'Acompanhamento', descricao: 'Veja a evolução dos votos por cargo.', acao: 'Em breve' },
-          { titulo: 'Resultados', descricao: 'Consulte resultados de eleições encerradas.', acao: 'Em breve' },
+          { titulo: 'Votar', descricao: 'Escolha candidatos em uma eleição aberta.', acao: 'Acessar', rota: '/votacao' },
+          { titulo: 'Acompanhamento', descricao: 'Veja a evolução dos votos por cargo.', acao: 'Acessar', rota: '/resultados' },
+          { titulo: 'Resultados', descricao: 'Consulte resultados de eleições encerradas.', acao: 'Acessar', rota: '/resultados' },
         ];
     }
   }

@@ -2,6 +2,7 @@ import type { Routes } from '@angular/router';
 
 import { authGuard } from './core/guards/auth.guard';
 import { chefeGuard } from './core/guards/chefe.guard';
+import { eleitorGuard } from './core/guards/eleitor.guard';
 
 export const routes: Routes = [
   {
@@ -85,8 +86,13 @@ export const routes: Routes = [
   
     {
     path: 'resultados',
-    canActivate: [chefeGuard],
+    canActivate: [authGuard],
     loadComponent: () =>
       import('./pages/resultados/resultados.page').then((m) => m.ResultadosPage),
+  },
+  {
+    path: 'votacao',
+    canActivate: [eleitorGuard],
+    loadComponent: () => import('./pages/votacao/votacao.page').then((m) => m.VotacaoPage),
   },
 ];

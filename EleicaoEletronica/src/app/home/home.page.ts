@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import {
@@ -43,6 +43,7 @@ export class HomePage {
 
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   fazerLogin(): void {
     if (!this.codigoAcesso.trim() || !this.senha) {
@@ -54,11 +55,18 @@ export class HomePage {
     this.carregando = true;
     this.auth
       .login(this.codigoAcesso.trim(), this.senha)
-      .pipe(finalize(() => (this.carregando = false)))
+      .pipe(
+        finalize(() => {
+          this.carregando = false;
+          this.cdr.detectChanges();
+        }),
+      )
       .subscribe({
         next: () => void this.router.navigateByUrl('/dashboard'),
         error: (erro) => {
+          this.carregando = false;
           this.erro = erro.error?.erro || 'Não foi possível conectar à API. Tente novamente.';
+          this.cdr.detectChanges();
         },
       });
   }

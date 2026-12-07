@@ -29,9 +29,16 @@ exports.login = async (req, res) => {
       if (conta) perfil = 'ELEITOR';
     }
 
-    // 3. Se não achar e o código for numérico, procura nos Candidatos (campo 'numero')
-    if (!conta && !isNaN(Number(codigoAcesso))) {
-      conta = await Candidato.findOne({ numero: Number(codigoAcesso) }).select('+senha');
+    // 3. Procura nos Candidatos por código de acesso e, por compatibilidade,
+    // também permite o número eleitoral como código.
+    if (!conta) {
+      conta = await Candidato.findOne({
+        $or: [
+          { login: codigoAcesso },
+          ...(codigoAcesso === 'candidato' ? [{ login: 'canditado' }] : []),
+          ...(isNaN(Number(codigoAcesso)) ? [] : [{ numero: Number(codigoAcesso) }])
+        ]
+      }).select('+senha');
       if (conta) perfil = 'CANDIDATO';
     }
 

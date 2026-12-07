@@ -22,7 +22,7 @@
 
 <ion-content [fullscreen]="true" class="ion-padding">
   @if (eleicaoSelecionada) {
-    <app-apuracao [eleicao]="eleicaoSelecionada"></app-apuracao>
+    <app-apuracao [eleicao]="eleicaoSelecionada" [cargoRestrito]="cargoRestrito"></app-apuracao>
 
     <ion-button expand="block" fill="outline" color="medium" class="ion-margin-top" (click)="fecharDetalhes()">
       Voltar para lista de eleições

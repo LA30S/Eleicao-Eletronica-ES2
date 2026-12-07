@@ -148,3 +148,6 @@ export class CadastroUsuarioComponent implements OnInit {
     await toast.present();
   }
 }
+
+// Mantém compatibilidade com o nome usado pelo teste e por integrações antigas.
+export { CadastroUsuarioComponent as CadastroComponent };

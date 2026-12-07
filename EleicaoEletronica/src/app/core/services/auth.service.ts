@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { tap } from 'rxjs';
+import { tap, timeout } from 'rxjs';
 import type { Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
@@ -17,7 +17,10 @@ export class AuthService {
   login(codigoAcesso: string, senha: string): Observable<LoginResponse> {
     return this.http
       .post<LoginResponse>(`${environment.apiUrl}/usuario/login`, { codigoAcesso, senha })
-      .pipe(tap((resposta) => this.salvarSessao(resposta)));
+      .pipe(
+        timeout({ first: 10000 }),
+        tap((resposta) => this.salvarSessao(resposta)),
+      );
   }
 
   logout(): void {

@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Subscription, interval } from 'rxjs';
+import { Subscription, interval, map } from 'rxjs';
 import {
   IonBackButton,
   IonBadge,
@@ -20,8 +20,10 @@ import {
   ToastController
 } from '@ionic/angular';
 import { ApuracaoEleicaoComponent } from '../../components/apuracao/apuracao.component';
-import { Eleicao } from '../../core/models/api.models';
+import { Eleicao, type Cargo } from '../../core/models/api.models';
 import { EleicaoService } from '../../core/services/eleicao.service';
+import { AuthService } from '../../core/services/auth.service';
+import { VotoService } from '../../core/services/voto.service';
 
 @Component({
   selector: 'app-resultados',
@@ -50,6 +52,8 @@ import { EleicaoService } from '../../core/services/eleicao.service';
 })
 export class ResultadosPage implements OnInit, OnDestroy {
   private readonly eleicaoService = inject(EleicaoService);
+  private readonly authService = inject(AuthService);
+  private readonly votoService = inject(VotoService);
   private readonly toastCtrl = inject(ToastController);
   private readonly cdr = inject(ChangeDetectorRef);
 
@@ -74,13 +78,19 @@ export class ResultadosPage implements OnInit, OnDestroy {
     return this.eleicoes.filter((e) => e.situacao === this.abaSelecionada);
   }
 
+  get cargoRestrito(): Cargo | undefined {
+    return this.authService.usuario?.perfil === 'CANDIDATO'
+      ? this.authService.usuario?.cargo
+      : undefined;
+  }
+
   trocarAba(): void {
     this.fecharDetalhes();
   }
 
   carregarEleicoes(): void {
     this.carregandoLista = true;
-    this.eleicaoService.listar().subscribe({
+    this.listarEleicoesPorPerfil().subscribe({
       next: (lista) => {
         this.eleicoes = lista;
         const temAberta = lista.some((e) => e.situacao === 'ABERTA');
@@ -114,7 +124,7 @@ export class ResultadosPage implements OnInit, OnDestroy {
   private iniciarAtualizacaoLista(): void {
     this.pollingListaSub = interval(5000).subscribe(() => {
       if (!this.eleicaoSelecionada && !this.carregandoLista) {
-        this.eleicaoService.listar().subscribe({
+        this.listarEleicoesPorPerfil().subscribe({
           next: (lista) => {
             this.eleicoes = lista;
             this.cdr.detectChanges();
@@ -122,5 +132,16 @@ export class ResultadosPage implements OnInit, OnDestroy {
         });
       }
     });
+  }
+
+  private listarEleicoesPorPerfil() {
+    const usuario = this.authService.usuario;
+    if (usuario?.perfil === 'CHEFE') {
+      return this.eleicaoService.listar();
+    }
+    if (usuario?.perfil === 'CANDIDATO' && usuario.eleicaoId) {
+      return this.eleicaoService.consultarPorId(usuario.eleicaoId).pipe(map((eleicao) => [eleicao]));
+    }
+    return this.votoService.listarEleicoesDisponiveis();
   }
 }

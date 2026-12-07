@@ -2,7 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { Cargo, SituacaoEleicao, UsuarioAutenticado } from '../models/api.models';
+import { Candidato, Cargo, Eleicao, SituacaoEleicao } from '../models/api.models';
 import { AuthService } from './auth.service';
 
 export interface RegistrarVotoRequest {
@@ -62,8 +62,12 @@ export class VotoService {
     });
   }
 
-  listarCandidatosPorCargo(eleicaoId: string, cargo: Cargo): Observable<UsuarioAutenticado[]> {
-    return this.http.get<UsuarioAutenticado[]>(
+  listarEleicoesDisponiveis(): Observable<Eleicao[]> {
+    return this.http.get<Eleicao[]>(`${this.baseUrl}/eleicoes`, { headers: this.headers });
+  }
+
+  listarCandidatosPorCargo(eleicaoId: string, cargo: Cargo): Observable<Candidato[]> {
+    return this.http.get<Candidato[]>(
       `${this.baseUrl}/candidatos/${eleicaoId}/${encodeURIComponent(cargo)}`, // <-- Plural 'candidatos' igual ao votoRoutes.js
       { headers: this.headers }
     );
