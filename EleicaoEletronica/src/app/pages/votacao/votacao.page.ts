@@ -1,6 +1,7 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { DatePipe } from '@angular/common';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import type { OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import {
   IonBackButton,
   IonBadge,
@@ -61,6 +62,7 @@ import { VotoService } from '../../core/services/voto.service';
 export class VotacaoPage implements OnInit {
   private readonly votoService = inject(VotoService);
   private readonly toastCtrl = inject(ToastController);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   readonly cargos = CARGOS_DISPONIVEIS.filter((cargo) => cargo.valor !== 'A definir');
   eleicoes: Eleicao[] = [];
@@ -84,11 +86,13 @@ export class VotacaoPage implements OnInit {
         this.eleicoes = eleicoes;
         this.eleicaoId = this.eleicoesAbertas[0]?._id ?? '';
         this.carregando = false;
+        this.cdr.detectChanges();
         if (this.eleicaoId) this.carregarCandidatos();
       },
       error: (erro) => {
         this.carregando = false;
         this.erro = erro.error?.erro || 'Não foi possível carregar as eleições.';
+        this.cdr.detectChanges();
       },
     });
   }
@@ -103,10 +107,12 @@ export class VotacaoPage implements OnInit {
       next: (candidatos) => {
         this.candidatos = candidatos;
         this.carregandoCandidatos = false;
+        this.cdr.detectChanges();
       },
       error: (erro) => {
         this.carregandoCandidatos = false;
         this.erro = erro.error?.erro || 'Não foi possível carregar os candidatos.';
+        this.cdr.detectChanges();
       },
     });
   }
@@ -126,11 +132,13 @@ export class VotacaoPage implements OnInit {
         this.enviando = false;
         this.mensagem = resposta.mensagem;
         this.numeroSelecionado = null;
+        this.cdr.detectChanges();
         await this.exibirMensagem(resposta.mensagem);
       },
       error: async (erro) => {
         this.enviando = false;
         this.erro = erro.error?.erro || 'Não foi possível registrar o voto.';
+        this.cdr.detectChanges();
         await this.exibirMensagem(this.erro);
       },
     });
