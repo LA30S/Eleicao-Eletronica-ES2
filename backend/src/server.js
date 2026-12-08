@@ -106,7 +106,7 @@ app.use('/api/voto', votoRoutes);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 if (require.main === module) {
-  app.listen(3000, () => console.log('Backend rodando na porta 3000'));
+  app.listen(3000,'0.0.0.0', () => console.log('Backend rodando na porta 3000'));
 }
 
 module.exports = app;

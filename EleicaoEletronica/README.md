@@ -28,7 +28,7 @@ npm install
 npm start
 ```
 
-O aplicativo fica disponível em `http://localhost:4200`. Para o login funcionar, o backend deve estar disponível em `http://localhost:3000` e o MongoDB precisa estar conectado.
+O aplicativo fica disponível em `http://localhost:8100`. Para o login funcionar, o backend deve estar disponível em `http://localhost:3000` e o MongoDB precisa estar conectado.
 
 Para testar em um celular físico, altere `apiUrl` nos arquivos de ambiente para o IP da máquina na rede local. `localhost` no celular aponta para o próprio celular, não para o computador que executa o backend.
 
@@ -67,14 +67,7 @@ src/app
 | Candidatos | `CandidatoService` | `POST`, `GET`, `PUT` e `DELETE /api/candidatos` |
 | Votação | `VotoService` | `GET /api/voto/eleicoes`, `GET /api/voto/candidatos`, `POST /api/voto` |
 | Acompanhamento | `VotoService` | `GET /api/voto/acompanhamento/:eleicaoId` |
-| Resultado | `VotoService` | `GET /api/voto/resultado/:eleicaoId` |
-
-## Próximas etapas
-
-1. Criar um `ApiErrorService` ou interceptor de erros para padronizar mensagens de 401, 403, 404 e falhas de rede.
-2. Completar os testes unitários dos serviços, guards e fluxo de votação.
-3. Adicionar tela de integrantes do grupo e testes E2E dos três perfis.
-4. Ajustar `apiUrl` para a rede local e gerar o APK com Capacitor.
+| Resultado | `VotoService` | `GET /api/voto/resultado/:eleicaoId`, `GET /api/voto/minhas-eleicoes` |
 
 ## Credenciais padrão de desenvolvimento
 
@@ -90,10 +83,26 @@ O candidato padrão é criado sem eleição associada. Para que ele participe de
 
 ## Regras de UX que devem permanecer
 
-- nunca esconder silenciosamente uma falha da API;
-- mostrar carregamento enquanto uma requisição estiver em andamento;
-- impedir envio de formulários inválidos;
-- confirmar ações irreversíveis, como exclusão e confirmação do voto;
-- não exibir `qtdVotos` na tela de seleção de candidatos do Eleitor;
-- respeitar no front-end as permissões do perfil, sem tratar isso como substituto da autorização do backend;
-- informar quando não houver dados, em vez de deixar uma tela vazia sem explicação.
+- Nunca esconder silenciosamente uma falha da API;
+- Mostrar carregamento enquanto uma requisição estiver em andamento;
+- Impedir envio de formulários inválidos;
+- Confirmar ações irreversíveis, como exclusão e confirmação do voto;
+- Não exibir `qtdVotos` na tela de seleção de candidatos do Eleitor;
+- Respeitar no front-end as permissões do perfil, sem tratar isso como substituto da autorização do backend;
+- Informar quando não houver dados, em vez de deixar uma tela vazia sem explicação.
+
+## Guia de uso
+
+Ao abrir o aplicativo, insira suas credenciais para fazer login no sistema. A partir daí, utilize as funcionalidades acessíveis à sua categoria de perfil:
+
+Chefe da Seção
+- Eleições: Cadastrar, abrir ou encerrar uma eleição.
+- Participantes: Cadastrar, consultar, atualizar ou excluir eleitores e candidatos.
+- Acompanhamento: Acompanhar apuração de votos em tempo real, ou consultar resultados de eleições passadas.
+
+Eleitor
+- Votar: Registrar votos em candidatos associados a uma eleição aberta.
+- Acompanhamento: Acompanhar apuração de votos em tempo real, ou consultar resultados de eleições passadas.
+
+Candidato:
+- Meu acompanhamento: Acompanhar apuração de votos atuais ou de eleições passadas (apenas do cargo do candidato).
