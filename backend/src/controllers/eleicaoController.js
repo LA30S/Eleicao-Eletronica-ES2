@@ -1,4 +1,5 @@
 const Eleicao = require('../models/Eleicao');
+const { gerarResultado } = require('../controllers/resultadoController');
 
 // Cadastrar eleição (sempre inicia AGENDADA)
 exports.cadastrarEleicao = async (req, res) => {
@@ -68,6 +69,15 @@ exports.encerrarEleicao = async (req, res) => {
 
     eleicao.situacao = 'ENCERRADA';
     await eleicao.save();
+
+    try {
+      await gerarResultado(eleicao);
+    } catch (erro) {
+      eleicao.situacao = 'ABERTA';
+      await eleicao.save();
+      throw erro;
+    }
+
     return res.status(200).json({ mensagem: 'Eleição ENCERRADA com sucesso.', eleicao });
   } catch (error) {
     return res.status(500).json({ erro: error.message });

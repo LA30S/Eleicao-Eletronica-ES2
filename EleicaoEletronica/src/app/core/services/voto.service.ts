@@ -94,4 +94,8 @@ export class VotoService {
       { headers: this.headers }
     );
   }
+
+  listarMinhasEleicoes(): Observable<Eleicao[]> {
+    return this.http.get<Eleicao[]>(`${this.baseUrl}/minhas-eleicoes`, { headers: this.headers });
+  }
 }

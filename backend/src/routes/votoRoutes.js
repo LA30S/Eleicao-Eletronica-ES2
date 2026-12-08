@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const votoController = require('../controllers/votoController');
 const { autenticar, apenasEleitor } = require('../middlewares/auth.middleware');
+const resultadoController = require('../controllers/resultadoController');
 
 /**
  * @swagger
@@ -492,5 +493,38 @@ router.get('/acompanhamento/:eleicaoId', autenticar, votoController.acompanharVo
  *         description: Erro interno ao consultar o resultado final.
  */
 router.get('/resultado/:eleicaoId', autenticar, votoController.resultadoFinal);
+
+/**
+ * @swagger
+ * /api/voto/minhas-eleicoes:
+ *   get:
+ *     summary: Lista as eleições do candidato autenticado
+ *     description: Retorna a eleição à qual o candidato está vinculado no momento do login e as eleições encerradas em que ele aparece nos resultados, ordenadas da data mais recente para a mais antiga.
+ *     tags: [Votos]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Lista de eleições retornada com sucesso. A lista fica vazia se o candidato não participou de nenhuma.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Eleicao'
+ *             example:
+ *               - _id: "string"
+ *                 data: "2026-11-23T00:00:00.000Z"
+ *                 turno: 1
+ *                 abertura: "08:00"
+ *                 encerramento: "17:00"
+ *                 situacao: ENCERRADA
+ *                 __v: 0
+ *       401:
+ *         description: Token de autenticação não fornecido ou inválido.
+ *       500:
+ *         description: Erro interno ao listar as eleições.
+ */
+router.get('/minhas-eleicoes', autenticar, resultadoController.minhasEleicoes);
 
 module.exports = router;

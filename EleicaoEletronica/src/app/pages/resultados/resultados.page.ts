@@ -139,8 +139,8 @@ export class ResultadosPage implements OnInit, OnDestroy {
     if (usuario?.perfil === 'CHEFE') {
       return this.eleicaoService.listar();
     }
-    if (usuario?.perfil === 'CANDIDATO' && usuario.eleicaoId) {
-      return this.eleicaoService.consultarPorId(usuario.eleicaoId).pipe(map((eleicao) => [eleicao]));
+    if (usuario?.perfil === 'CANDIDATO') {
+      return this.votoService.listarMinhasEleicoes();
     }
     return this.votoService.listarEleicoesDisponiveis();
   }

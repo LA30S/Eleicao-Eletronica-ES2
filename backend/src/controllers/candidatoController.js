@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const Candidato = require('../models/Candidato');
+const Eleicao = require('../models/Eleicao');
 
 //Cadastro de candidato
 exports.cadastrarCandidato = async (req, res) => {
@@ -34,6 +35,17 @@ exports.atualizarCandidato = async (req, res) => {
     const dados = { ...req.body };
     if (dados.senha) {
       dados.senha = await bcrypt.hash(dados.senha, 10);
+    }
+
+    // Impede um candidato de ser movido de uma eleição aberta
+    if (dados.eleicao !== undefined) {
+      const atual = await Candidato.findById(req.params.id);
+      if (atual?.eleicao && String(atual.eleicao) !== String(dados.eleicao)) {
+        const anterior = await Eleicao.findById(atual.eleicao);
+        if (anterior?.situacao === 'ABERTA') {
+          return res.status(400).json({ erro: 'Candidato está em uma eleição aberta.' });
+        }
+      }
     }
 
     const atualizado = await Candidato.findByIdAndUpdate(req.params.id, dados, {

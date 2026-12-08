@@ -83,7 +83,6 @@ export class ApuracaoEleicaoComponent implements OnChanges, OnDestroy {
     if (!this.resultadoFinal?.resultados) return [];
 
     return Object.entries(this.resultadoFinal.resultados)
-      .filter(([cargo]) => !this.cargoRestrito || cargo === this.cargoRestrito)
       .map(([cargo, grupo]) => ({
         cargo,
         grupo: {
