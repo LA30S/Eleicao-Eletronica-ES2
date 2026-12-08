@@ -23,12 +23,16 @@
       <ion-card-content>
         <ion-list lines="none">
           <ion-item>
+            <ion-label>Número</ion-label>
+            <ion-note slot="end">{{ auth.usuario?.numero }}</ion-note>
+          </ion-item>
+          <ion-item>
             <ion-label>Cargo</ion-label>
             <ion-note slot="end">{{ auth.usuario?.cargo }}</ion-note>
           </ion-item>
           <ion-item>
-            <ion-label>Número</ion-label>
-            <ion-note slot="end">{{ auth.usuario?.numero }}</ion-note>
+            <ion-label>Partido</ion-label>
+            <ion-note slot="end">{{ auth.usuario?.partido }}</ion-note>
           </ion-item>
         </ion-list>
       </ion-card-content>

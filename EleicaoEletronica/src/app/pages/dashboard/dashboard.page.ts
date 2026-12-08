@@ -60,18 +60,16 @@ export class DashboardPage {
         return [
           { titulo: 'Eleições', descricao: 'Cadastre, abra e encerre eleições.', acao: 'Acessar', rota:'/gerenciar-eleicoes' },
           { titulo: 'Participantes', descricao: 'Gerencie eleitores e candidatos.', acao: 'Acessar', rota:'/gerenciar-usuarios' },
-          { titulo: 'Resultados', descricao: 'Consulte a apuração de uma eleição encerrada.', acao: 'Acessar', rota:'/resultados'},
+          { titulo: 'Acompanhamento', descricao: 'Acompanhe votos em tempo real, ou de eleições passadas.', acao: 'Acessar', rota:'/resultados'},
         ];
       case 'CANDIDATO':
         return [
           { titulo: 'Meu acompanhamento', descricao: 'Acompanhe somente o seu cargo e eleição.', acao: 'Acessar', rota: '/resultados' },
-          { titulo: 'Minha candidatura', descricao: 'Confira seus dados de candidatura.', acao: 'Em breve' },
         ];
       default:
         return [
           { titulo: 'Votar', descricao: 'Escolha candidatos em uma eleição aberta.', acao: 'Acessar', rota: '/votacao' },
-          { titulo: 'Acompanhamento', descricao: 'Veja a evolução dos votos por cargo.', acao: 'Acessar', rota: '/resultados' },
-          { titulo: 'Resultados', descricao: 'Consulte resultados de eleições encerradas.', acao: 'Acessar', rota: '/resultados' },
+          { titulo: 'Acompanhamento', descricao: 'Acompanhe votos em tempo real, ou de eleições passadas.', acao: 'Acessar', rota: '/resultados' },
         ];
     }
   }

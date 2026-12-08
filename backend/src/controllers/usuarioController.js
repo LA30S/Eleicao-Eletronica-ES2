@@ -64,7 +64,8 @@ exports.login = async (req, res) => {
       ...(perfil === 'CANDIDATO' && {
         cargo: conta.cargo,
         numero: conta.numero,
-        eleicaoId: conta.eleicao
+        eleicaoId: conta.eleicao,
+        partido: conta.partido
       })
     };
 
