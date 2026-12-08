@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/gerenciar-usuarios"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Visualizar Usuários</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="perfilSelecionado" (ionChange)="trocarPerfil()">
+      <ion-segment-button value="ELEITOR">
+        <ion-label>Eleitores</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="CANDIDATO">
+        <ion-label>Candidatos</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-searchbar
+    placeholder="Buscar por nome, código, partido ou número..."
+    [(ngModel)]="termoBusca">
+  </ion-searchbar>
+
+  @if (perfilSelecionado === 'CANDIDATO') {
+    <ion-item>
+      <ion-select label="Filtrar por Cargo" [(ngModel)]="cargoFiltro">
+        <ion-select-option value="">Todos os cargos</ion-select-option>
+        @for (c of cargos; track c.valor) {
+          <ion-select-option [value]="c.valor">{{ c.label }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+  }
+
+  @if (carregando) {
+    <div class="ion-text-center ion-padding">
+      <ion-spinner></ion-spinner>
+    </div>
+  } @else if (usuariosFiltrados.length === 0) {
+    <p class="ion-text-center ion-padding">Nenhum cadastro encontrado.</p>
+  } @else {
+    <ion-list>
+      @for (usuario of usuariosFiltrados; track usuario._id || usuario.id) {
+        <ion-item>
+          <ion-label>
+            <h2>{{ usuario.nome }}</h2>
+            @if (usuario.id) {
+              <p>Código de Acesso: {{ usuario.id }}</p>
+            }
+            @if (perfilSelecionado === 'CANDIDATO') {
+              <p>Cargo: {{ getNomeCargo(usuario.cargo) }} | Nº {{ usuario.numero }} | Partido: {{ usuario.partido }}</p>
+            }
+          </ion-label>
+
+          @if (perfilSelecionado === 'ELEITOR') {
+            <ion-badge slot="end" [color]="usuario.votou ? 'success' : 'medium'">
+              {{ usuario.votou ? 'Votou' : 'Não votou' }}
+            </ion-badge>
+          }
+        </ion-item>
+      }
+    </ion-list>
+  }
+</ion-content>

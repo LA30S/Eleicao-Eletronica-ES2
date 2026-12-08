@@ -1,0 +1,55 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>
+      Cadastrar {{ perfilFixo ? perfilFixo : 'Usuário' }}
+    </ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <form (ngSubmit)="salvar()">
+      @if (!perfilFixo) {
+        <ion-item>
+          <ion-select label="Perfil" labelPlacement="floating" [(ngModel)]="form.perfil" name="perfil">
+            <ion-select-option value="ELEITOR">Eleitor</ion-select-option>
+            <ion-select-option value="CANDIDATO">Candidato</ion-select-option>
+            <ion-select-option value="CHEFE">Chefe</ion-select-option>
+          </ion-select>
+        </ion-item>
+      }
+
+      <ion-item>
+        <ion-input label="Nome completo" labelPlacement="floating" [(ngModel)]="form.nome" name="nome" required></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input label="Código de acesso" labelPlacement="floating" [(ngModel)]="form.codigoAcesso" name="codigoAcesso" required></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input label="Senha" type="password" labelPlacement="floating" [(ngModel)]="form.senha" name="senha" required></ion-input>
+      </ion-item>
+
+      @if (form.perfil === 'CANDIDATO') {
+        <ion-item>
+          <ion-select label="Cargo" labelPlacement="floating" [(ngModel)]="form.cargo" name="cargo" required>
+    @for (c of cargos; track c.valor) {
+      <ion-select-option [value]="c.valor">{{ c.label }}</ion-select-option>
+    }
+  </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-input label="Número" type="number" labelPlacement="floating" [(ngModel)]="form.numero" name="numero" required></ion-input>
+        </ion-item>
+
+         <ion-item>
+          <ion-input label="Partido" labelPlacement="floating" [(ngModel)]="form.partido" name="partido" required></ion-input>
+        </ion-item>
+      }
+
+      <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="carregando">
+        {{ carregando ? 'Salvando...' : 'Cadastrar' }}
+      </ion-button>
+    </form>
+  </ion-card-content>
+</ion-card>

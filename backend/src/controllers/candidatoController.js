@@ -1,11 +1,7 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const Candidato = require('../models/Candidato');
-const { CARGOS_VALIDOS } = require('../models/Candidato');
 const Eleicao = require('../models/Eleicao');
-const Chefe = require('../models/Chefe');
-const Usuario = require('../models/Usuario');
-const Voto = require('../models/Voto');
 
 async function loginJaExiste(login, ignorarCandidatoId = null) {
   const loginTrim = login.trim();
@@ -128,6 +124,17 @@ exports.atualizarCandidato = async (req, res) => {
         return res.status(400).json({ erro: 'A senha não pode ser vazia.' });
       }
       dados.senha = await bcrypt.hash(dados.senha, 10);
+    }
+
+    // Impede um candidato de ser movido de uma eleição aberta
+    if (dados.eleicao !== undefined) {
+      const atual = await Candidato.findById(req.params.id);
+      if (atual?.eleicao && String(atual.eleicao) !== String(dados.eleicao)) {
+        const anterior = await Eleicao.findById(atual.eleicao);
+        if (anterior?.situacao === 'ABERTA') {
+          return res.status(400).json({ erro: 'Candidato está em uma eleição aberta.' });
+        }
+      }
     }
 
     const atualizado = await Candidato.findByIdAndUpdate(req.params.id, dados, {

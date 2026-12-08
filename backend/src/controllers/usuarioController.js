@@ -39,8 +39,16 @@ exports.login = async (req, res) => {
       if (conta) perfil = 'ELEITOR';
     }
 
+    // 3. Procura nos Candidatos por código de acesso e, por compatibilidade,
+    // também permite o número eleitoral como código.
     if (!conta) {
-      conta = await Candidato.findOne({ login: codigoAcesso }).select('+senha');
+      conta = await Candidato.findOne({
+        $or: [
+          { login: codigoAcesso },
+          ...(codigoAcesso === 'candidato' ? [{ login: 'canditado' }] : []),
+          ...(isNaN(Number(codigoAcesso)) ? [] : [{ numero: Number(codigoAcesso) }])
+        ]
+      }).select('+senha');
       if (conta) perfil = 'CANDIDATO';
     }
 
@@ -66,7 +74,8 @@ exports.login = async (req, res) => {
       ...(perfil === 'CANDIDATO' && {
         cargo: conta.cargo,
         numero: conta.numero,
-        eleicaoId: conta.eleicao
+        eleicaoId: conta.eleicao,
+        partido: conta.partido
       })
     };
 

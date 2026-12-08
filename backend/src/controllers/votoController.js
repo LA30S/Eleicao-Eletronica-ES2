@@ -4,25 +4,25 @@ const Candidato = require('../models/Candidato');
 const { CARGOS_VALIDOS } = require('../models/Candidato');
 const Eleicao = require('../models/Eleicao');
 const Usuario = require('../models/Usuario');
+const Resultado = require('../models/Resultado');
+
+// Lista eleições para que Eleitores possam escolher uma votação disponível
+// sem liberar a rota administrativa de eleições para outros perfis.
+exports.listarEleicoesDisponiveis = async (req, res) => {
+  try {
+    const eleicoes = await Eleicao.find({ situacao: { $in: ['AGENDADA', 'ABERTA', 'ENCERRADA'] } })
+      .select('data turno abertura encerramento situacao')
+      .sort({ data: -1 });
+    return res.status(200).json(eleicoes);
+  } catch (error) {
+    return res.status(500).json({ erro: 'Erro ao buscar eleições disponíveis.' });
+  }
+};
 
 // REQUISITO 5: Consultar candidatos disponíveis para um cargo na eleição (apenas ELEITOR)
 exports.candidatosPorCargo = async (req, res) => {
   try {
     const { eleicaoId, cargo } = req.params;
-
-    if (!mongoose.Types.ObjectId.isValid(eleicaoId)) {
-      return res.status(400).json({ erro: 'ID de eleição inválido.' });
-    }
-
-    if (!CARGOS_VALIDOS.includes(cargo)) {
-      return res.status(400).json({ erro: `${cargo} não é um cargo válido.` });
-    }
-
-    const eleicao = await Eleicao.findById(eleicaoId);
-    if (!eleicao) {
-      return res.status(404).json({ erro: 'Eleição não encontrada.' });
-    }
-
     const candidatos = await Candidato.find({ eleicao: eleicaoId, cargo }).select('-qtdVotos');
     return res.status(200).json(candidatos);
   } catch (error) {
@@ -184,65 +184,27 @@ exports.resultadoFinal = async (req, res) => {
   try {
     const { eleicaoId } = req.params;
 
-    if (!mongoose.Types.ObjectId.isValid(eleicaoId)) {
-      return res.status(400).json({ erro: 'ID de eleição inválido.' });
-    }
-
     const eleicao = await Eleicao.findById(eleicaoId);
     if (!eleicao) {
       return res.status(404).json({ erro: 'Eleição não encontrada.' });
     }
-
     if (eleicao.situacao !== 'ENCERRADA') {
       return res.status(400).json({ erro: 'O resultado final só pode ser consultado após o encerramento da eleição.' });
     }
 
-    const contagem = await Voto.aggregate([
-      { $match: { eleicao: new mongoose.Types.ObjectId(eleicaoId) } },
-      { $group: { _id: '$candidato', totalVotos: { $sum: 1 } } }
-    ]);
-
-    const mapaVotos = new Map(contagem.map((c) => [c._id.toString(), c.totalVotos]));
-    const candidatos = await Candidato.find({ eleicao: eleicaoId }).lean();
-
-    const porCargo = {};
-
-    for (const cand of candidatos) {
-      const votos = mapaVotos.get(cand._id.toString()) || 0;
-      if (!porCargo[cand.cargo]) {
-        porCargo[cand.cargo] = {
-          candidatos: [],
-          maisVotado: null,
-          maisVotados: [],
-          empate: false
-        };
-      }
-
-      porCargo[cand.cargo].candidatos.push({
-        nome: cand.nome,
-        numero: cand.numero,
-        partido: cand.partido,
-        cargo: cand.cargo,
-        votos
-      });
+    const resultado = await Resultado.findOne({ 'eleicao.id': eleicaoId }).lean();
+    if (!resultado) {
+      return res.status(404).json({ erro: 'Resultado não encontrado.' });
     }
 
-    for (const cargo of Object.keys(porCargo)) {
-      porCargo[cargo].candidatos.sort((a, b) => b.votos - a.votos);
-      const maiorVotacao = porCargo[cargo].candidatos[0]?.votos || 0;
+    let resultados = resultado.resultados;
+  if (req.usuario.perfil === 'CANDIDATO') {
+    resultados = Object.fromEntries(
+      Object.entries(resultados).filter(([, g]) => g.candidatos.some((c) => c.numero === req.usuario.numero))
+    );
+  }
+  return res.status(200).json({ eleicao: resultado.eleicao, resultados });
 
-      if (maiorVotacao > 0) {
-        const lideres = porCargo[cargo].candidatos.filter((c) => c.votos === maiorVotacao);
-        porCargo[cargo].maisVotados = lideres;
-        porCargo[cargo].empate = lideres.length > 1;
-        porCargo[cargo].maisVotado = lideres[0];
-      }
-    }
-
-    return res.status(200).json({
-      eleicao: { id: eleicao._id, data: eleicao.data, turno: eleicao.turno, situacao: eleicao.situacao },
-      resultados: porCargo
-    });
   } catch (error) {
     return res.status(500).json({ erro: error.message });
   }

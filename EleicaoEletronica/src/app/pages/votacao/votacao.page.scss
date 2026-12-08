@@ -1,0 +1,7 @@
+.page-intro { margin: 8px 0 24px; }
+.page-intro h1 { margin: 12px 0 8px; }
+.page-intro p, .empty-state p { color: var(--app-muted); line-height: 1.5; }
+.empty-state { padding: 42px 16px; text-align: center; }
+.error-message { color: var(--ion-color-danger); }
+.success-message { color: var(--ion-color-success); font-weight: 600; }
+ion-card { border: 1px solid var(--app-border); border-radius: 18px; box-shadow: var(--app-shadow); }

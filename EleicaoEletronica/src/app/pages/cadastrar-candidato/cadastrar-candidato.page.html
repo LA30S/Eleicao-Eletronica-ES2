@@ -1,0 +1,21 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/cadastrar-usuario"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastrar Candidato</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Cadastrar Candidato</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <app-cadastro-usuario
+    perfilFixo="CANDIDATO"
+    (cadastroConcluido)="onCadastroConcluido()">
+  </app-cadastro-usuario>
+</ion-content>

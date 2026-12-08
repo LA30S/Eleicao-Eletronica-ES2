@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const Eleicao = require('../models/Eleicao');
+const { gerarResultado } = require('../controllers/resultadoController');
 
 const HORA_REGEX = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
@@ -97,6 +98,15 @@ exports.encerrarEleicao = async (req, res) => {
 
     eleicao.situacao = 'ENCERRADA';
     await eleicao.save();
+
+    try {
+      await gerarResultado(eleicao);
+    } catch (erro) {
+      eleicao.situacao = 'ABERTA';
+      await eleicao.save();
+      throw erro;
+    }
+
     return res.status(200).json({ mensagem: 'Eleição ENCERRADA com sucesso.', eleicao });
   } catch (error) {
     return res.status(500).json({ erro: error.message });

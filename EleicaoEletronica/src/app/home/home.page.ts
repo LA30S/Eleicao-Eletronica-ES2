@@ -1,37 +1,73 @@
-import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonInput, IonButton } from '@ionic/angular';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
+import {
+  IonButton,
+  IonContent,
+  IonHeader,
+  IonInput,
+  IonItem,
+  IonLabel,
+  IonNote,
+  IonSpinner,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/angular';
+import { finalize } from 'rxjs';
+
+import { AuthService } from '../core/services/auth.service';
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonInput, IonButton, FormsModule],
+  imports: [
+    FormsModule,
+    IonButton,
+    IonContent,
+    IonHeader,
+    IonInput,
+    IonItem,
+    IonLabel,
+    IonNote,
+    IonSpinner,
+    IonTitle,
+    IonToolbar,
+  ],
 })
 export class HomePage {
+  codigoAcesso = '';
+  senha = '';
+  carregando = false;
+  erro = '';
 
-  codigoAcesso: string = '';
-  senha: string = '';
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly cdr = inject(ChangeDetectorRef);
 
-  constructor(private http: HttpClient) {}
+  fazerLogin(): void {
+    if (!this.codigoAcesso.trim() || !this.senha) {
+      this.erro = 'Informe o código de acesso e a senha.';
+      return;
+    }
 
-  fazerLogin() {
-    const payload = {
-      codigoAcesso: this.codigoAcesso,
-      senha: this.senha
-    };
-
-    this.http.post<any>('http://localhost:3000/auth/login', payload).subscribe({
-      next: (res) => {
-        localStorage.setItem('token', res.token);
-        localStorage.setItem('perfil', res.usuario.perfil);
-        alert(`Login realizado! Perfil: ${res.usuario.perfil}`);
-      },
-      error: (err) => {
-        alert(err.error?.erro || 'Erro ao realizar login');
-      }
-    });
+    this.erro = '';
+    this.carregando = true;
+    this.auth
+      .login(this.codigoAcesso.trim(), this.senha)
+      .pipe(
+        finalize(() => {
+          this.carregando = false;
+          this.cdr.detectChanges();
+        }),
+      )
+      .subscribe({
+        next: () => void this.router.navigateByUrl('/dashboard'),
+        error: (erro) => {
+          this.carregando = false;
+          this.erro = erro.error?.erro || 'Não foi possível conectar à API. Tente novamente.';
+          this.cdr.detectChanges();
+        },
+      });
   }
-
 }

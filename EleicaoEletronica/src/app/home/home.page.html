@@ -1,45 +1,56 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-    <ion-title> Sistema Eleição Eletrônica </ion-title>
+    <ion-title>Eleição Eletrônica</ion-title>
+  </ion-toolbar>
+<ion-toolbar>
+    <ion-title size="small">App desenvolvido por: Leonardo Possebon, Lucas Coufal e Luiz Alexandre</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="login-content">
+  <main class="login-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Acesso seguro</p>
+      <h1 id="page-title">Bem-vindo ao sistema eleitoral.</h1>
+      <p>Entre para votar, acompanhar a apuração ou administrar uma eleição.</p>
+    </section>
 
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <form class="login-form" (ngSubmit)="fazerLogin()" #loginForm="ngForm">
+      <ion-item lines="none">
+        <ion-label position="stacked">Código de acesso</ion-label>
+        <ion-input
+          name="codigoAcesso"
+          [(ngModel)]="codigoAcesso"
+          autocomplete="username"
+          inputmode="text"
+          placeholder="Digite seu código"
+          required
+        ></ion-input>
+      </ion-item>
 
-  <br>
-  Bem-Vindo ao Sistema de Eleição Eletrônica
-  <br>
-  <br>
-  <br>
-  Login
-  <br>
-  <br>
+      <ion-item lines="none">
+        <ion-label position="stacked">Senha</ion-label>
+        <ion-input
+          name="senha"
+          [(ngModel)]="senha"
+          autocomplete="current-password"
+          placeholder="Digite sua senha"
+          type="password"
+          required
+        ></ion-input>
+      </ion-item>
 
-  <!-- Formulario de login -->
-  <form (ngSubmit)="fazerLogin()">
+      @if (erro) {
+      <ion-note color="danger" class="error-message" role="alert">{{ erro }}</ion-note>
+      }
 
-    <ion-input
-      label="Código de Acesso"
-      name="codigoAcesso"
-      [(ngModel)]="codigoAcesso"
-      required
-    ></ion-input>
-    <br>
-    <ion-input
-      label="Senha"
-      name="senha"
-      [(ngModel)]="senha"
-      required
-    ></ion-input>
-    <br>
-    <ion-button type="submit">Entrar</ion-button>
+      <ion-button expand="block" type="submit" [disabled]="loginForm.invalid || carregando">
+        @if (carregando) {
+        <ion-spinner name="crescent" aria-label="Entrando"></ion-spinner>
+        } @else { Entrar }
+      </ion-button>
+    </form>
 
-  </form>
-
+    <p class="support-copy">Use as credenciais cadastradas pelo sistema.</p>
+  </main>
 </ion-content>

@@ -1,0 +1,89 @@
+:host {
+  display: block;
+}
+
+.dashboard-content {
+  --background: var(--ion-background-color);
+  --color: var(--ion-text-color);
+}
+
+.dashboard-shell {
+  width: min(100% - 32px, 760px);
+  margin: 0 auto;
+  padding: 42px 0 56px;
+}
+
+.welcome-block {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--ion-color-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: var(--ion-text-color);
+  font-size: clamp(2rem, 8vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.welcome-copy {
+  margin: 14px 0 0;
+  color: var(--ion-color-medium);
+  font-size: 1.05rem;
+}
+
+.status-note {
+  display: block;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ion-color-success) 15%, var(--ion-background-color));
+  color: var(--ion-text-color);
+}
+
+.identity-card,
+.shortcut-card {
+  margin: 0 0 18px;
+  --background: var(--ion-card-background, var(--ion-item-background));
+  --color: var(--ion-text-color);
+  border: 1px solid var(--app-border, rgba(128, 128, 128, 0.25));
+  border-radius: 20px;
+  box-shadow: var(--app-shadow);
+}
+
+.identity-card ion-item {
+  --background: transparent;
+  --color: var(--ion-text-color);
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+.identity-card ion-note {
+  color: var(--ion-text-color);
+  font-weight: 600;
+  text-align: right;
+}
+
+.shortcut-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.shortcut-card p {
+  min-height: 42px;
+  color: var(--ion-color-medium);
+  line-height: 1.5;
+}
+
+@media (min-width: 680px) {
+  .shortcut-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
