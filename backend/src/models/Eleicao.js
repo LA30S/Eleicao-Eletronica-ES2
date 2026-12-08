@@ -23,12 +23,23 @@ const EleicaoSchema = new mongoose.Schema({
     },
     situacao:{
     type: String,
-    required: [true, "Defina a situação da votação"],
+    required: [true, 'Defina o horário para início da votação'],
+    trim: true
+  },
+  encerramento: {
+    type: String,
+    required: [true, 'Defina o horário para encerramento da votação'],
+    trim: true
+  },
+  situacao: {
+    type: String,
+    required: [true, 'Defina a situação da votação'],
     enum: {
       values: ['AGENDADA', 'ABERTA', 'ENCERRADA'],
-      message: '{VALUE} não é uma situalção válida',
-       default: 'AGENDADA'
-    }
-    }
+      message: '{VALUE} não é uma situação válida'
+    },
+    default: 'AGENDADA'
+  }
 });
+
 module.exports = mongoose.model('Eleicao', EleicaoSchema);
